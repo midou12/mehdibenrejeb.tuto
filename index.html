@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoriel JasperReports + PHP + MySQL</title><style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+header {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    color: white;
+    padding: 50px 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 42px;
+}
+
+header p {
+    margin-top: 15px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.section {
+    background: white;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.section h2 {
+    color: #1d4ed8;
+    margin-top: 0;
+    font-size: 32px;
+}
+
+.section h3 {
+    color: #4338ca;
+    margin-top: 35px;
+    font-size: 24px;
+}
+
+.section p,
+.section li {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.code-container {
+    position: relative;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.copy-btn:hover {
+    background: #1d4ed8;
+}
+
+pre {
+    background: #111827;
+    color: #10b981;
+    padding: 25px;
+    border-radius: 18px;
+    overflow-x: auto;
+    font-size: 15px;
+}
+
+.link-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.link-box a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link-box a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+.footer-box {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+    padding: 40px;
+    border-radius: 25px;
+}
+</style></head>
+<body><header>
+    <h1>Tutoriel complet : PHP + JasperReports + MySQL + Génération PDF</h1><p>
+    Création d’un système de reporting web moderne avec PHP,
+    JasperReports, MySQL et génération automatique de PDF.
+</p>
+
+</header><div class="container"><div class="section">
+    <h2>Objectif</h2>
+
+    <p>Créer une application web permettant :</p>
+
+    <ul>
+        <li>Affichage statistiques</li>
+        <li>Bouton imprimer</li>
+        <li>Génération PDF automatique</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>Architecture finale</h2>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>Utilisateur
+   ↓
+Page Web PHP
+   ↓
+Bouton Imprimer
+   ↓
+PHP appelle JasperStarter
+   ↓
+Jasper exécute MySQL
+   ↓
+PDF généré
+   ↓
+Le navigateur affiche le PDF</pre></div>
+</div>
+
+<div class="section">
+    <h2>PARTIE 1 — Installation</h2>
+
+    <h3>1. Installer Java</h3>
+
+    <p>Télécharger Eclipse Temurin JDK 17 puis installer normalement.</p>
+
+    <div class="link-box">
+        <a href="https://adoptium.net/temurin/releases/" target="_blank">
+            https://adoptium.net/temurin/releases/
+        </a>
+    </div>
+
+    <h3>Vérification</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>java -version</pre></div>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>openjdk version "17"</pre></div>
+
+    <h3>2. Installer JasperSoft Studio</h3>
+
+    <div class="link-box">
+        <a href="https://community.jaspersoft.com/project/jaspersoft-studio" target="_blank">
+            https://community.jaspersoft.com/project/jaspersoft-studio
+        </a>
+    </div>
+
+    <h3>3. Installer JasperStarter</h3>
+
+    <div class="link-box">
+        <a href="https://github.com/cschaible/jasperstarter/releases" target="_blank">
+            https://github.com/cschaible/jasperstarter/releases
+        </a>
+    </div>
+
+    <p>Extraire dans :</p>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>C:\jasperstarter</pre></div>
+
+    <p>Ajouter au PATH Windows :</p>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>C:\jasperstarter\bin</pre></div>
+
+    <p>Vérification :</p>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>jasperstarter --version</pre></div>
+
+    <h3>4. Installer XAMPP</h3>
+
+    <div class="link-box">
+        <a href="https://www.apachefriends.org/" target="_blank">
+            https://www.apachefriends.org/
+        </a>
+    </div>
+
+    <p>Vérifier PHP :</p>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>php -v</pre></div>
+
+    <p>Tester exec() :</p>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>&lt;?php
+ echo shell_exec("dir");
+?&gt;</pre></div>
+</div>
+
+<div class="section">
+    <h2>PARTIE 2 — Base MySQL</h2>
+
+    <h3>1. Créer base</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>CREATE DATABASE gestion;</pre></div>
+
+    <h3>2. Créer table</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>USE gestion;
+
+CREATE TABLE ventes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    produit VARCHAR(100),
+    quantite INT,
+    montant DECIMAL(10,2),
+    datevente DATE
+);</pre></div>
+
+    <h3>3. Ajouter données</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>INSERT INTO ventes(produit, quantite, montant, datevente)
+VALUES
+('PC Portable',2,3500,'2026-01-10'),
+('Imprimante',1,700,'2026-01-15'),
+('Scanner',3,1200,'2026-01-20');</pre></div>
+</div>
+
+<div class="section">
+    <h2>PARTIE 3 — Premier rapport Jasper</h2>
+
+    <h3>Connexion MySQL</h3>
+
+    <p>
+        Repository Explorer → Data Adapters → Create Data Adapter → Database JDBC Connection
+    </p>
+
+    <div class="link-box">
+        <a href="https://dev.mysql.com/downloads/connector/j/" target="_blank">
+            https://dev.mysql.com/downloads/connector/j/
+        </a>
+    </div>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>JDBC Driver:
+com.mysql.cj.jdbc.Driver
+
+JDBC URL:
+jdbc:mysql://localhost:3306/gestion
+
+Username:
+root
+
+Password:</pre></div>
+
+    <h3>Créer nouveau rapport</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>Blank A4</pre></div>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>rapport_ventes</pre></div>
+
+    <h3>Ajouter paramètres</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>date1
+java.util.Date
+
+date2</pre></div>
+
+    <h3>Ajouter requête SQL</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>SELECT produit, quantite, montant, datevente
+FROM ventes
+WHERE datevente BETWEEN $P{date1} AND $P{date2}</pre></div>
+
+    <h3>Compiler rapport</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>rapport_ventes.jasper</pre></div>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>C:\xampp\htdocs\reports\</pre></div>
+</div>
+
+<div class="section">
+    <h2>PARTIE 4 — Bouton Imprimer</h2>
+
+    <h3>1. Créer index.php</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+
+&lt;head&gt;
+&lt;title&gt;Rapport ventes&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;h2&gt;Rapport des ventes&lt;/h2&gt;
+
+&lt;form action="print.php" method="GET"&gt;
+
+Date début :
+&lt;input type="date" name="date1" required&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+Date fin :
+&lt;input type="date" name="date2" required&gt;
+
+&lt;br&gt;&lt;br&gt;
+
+&lt;button type="submit"&gt;
+Imprimer PDF
+&lt;/button&gt;
+
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+
+    <h3>2. Créer print.php</h3>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>&lt;?php
+
+$date1 = $_GET['date1'];
+$date2 = $_GET['date2'];
+
+$output = "C:/xampp/htdocs/reports/output/rapport";
+
+$cmd = '
+jasperstarter pr
+"C:/xampp/htdocs/reports/rapport_ventes.jasper"
+-f pdf
+-o "'.$output.'"
+-t mysql
+-H localhost
+-n gestion
+-u root
+-p ""
+--db-port 3306
+-P date1="'.$date1.'" date2="'.$date2.'"
+';
+
+exec($cmd);
+
+$pdf = $output . ".pdf";
+
+header('Content-Type: application/pdf');
+header('Content-Disposition: inline; filename="rapport.pdf"');
+
+readfile($pdf);
+
+?&gt;</pre></div>
+</div>
+
+<div class="section">
+    <h2>PARTIE 5 — Test final</h2>
+
+    <ul>
+        <li>Démarrer Apache et MySQL dans XAMPP</li>
+        <li>Ouvrir navigateur</li>
+    </ul>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>http://localhost/index.php</pre></div>
+
+    <ul>
+        <li>Choisir dates</li>
+        <li>Cliquer Imprimer PDF</li>
+    </ul>
+
+    <p><strong>Résultat :</strong></p>
+
+    <ul>
+        <li>PHP appelle JasperStarter</li>
+        <li>Jasper exécute MySQL</li>
+        <li>PDF généré</li>
+        <li>PDF affiché dans navigateur</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>Structure finale</h2>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copier code</button>
+
+<pre>htdocs/
+│
+├── index.php
+├── print.php
+│
+└── reports/
+    │
+    ├── rapport_ventes.jasper
+    │
+    └── output/
+         └── rapport.pdf</pre></div>
+</div>
+
+<div class="section">
+    <h2>Évolutions possibles</h2>
+
+    <ul>
+        <li>Factures</li>
+        <li>Statistiques</li>
+        <li>États administratifs</li>
+        <li>Graphiques</li>
+        <li>Export Excel</li>
+        <li>Tableaux complexes</li>
+        <li>Impressions officielles</li>
+        <li>Dashboards PDF</li>
+    </ul>
+</div>
+
+<div class="footer-box">
+    <h2>Conseil important 😄</h2>
+
+    <p>
+        Pour quelqu’un venant de VB6, Crystal Reports, SQL et gestion,
+        Jasper est probablement l’un des outils les plus naturels pour
+        migrer vers le web moderne.
+    </p>
+</div>
+
+</div><script>
+function copyCode(button) {
+    const pre = button.parentElement.querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText)
+        .then(() => {
+            button.innerText = 'Copié 😄';
+            setTimeout(() => {
+                button.innerText = 'Copier code';
+            }, 2000);
+        });
+}
+</script></body>
+</html>
